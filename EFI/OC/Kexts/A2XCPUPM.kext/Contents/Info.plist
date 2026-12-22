@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>English</string>
+	<key>CFBundleExecutable</key><string>a2x_cpupm</string>
+	<key>CFBundleIdentifier</key><string>net.arm2x86.platform.CPUPM</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>CPUPM</string>
+	<key>CFBundlePackageType</key><string>KEXT</string>
+	<key>CFBundleShortVersionString</key><string>1.0.0</string>
+	<key>CFBundleSignature</key><string>????</string>
+	<key>CFBundleVersion</key><string>1.0.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>CPUPM</key>
+		<dict>
+			<key>CFBundleIdentifier</key><string>net.arm2x86.platform.CPUPM</string>
+			<key>IOClass</key><string>A2XCPUPM</string>
+			<key>IOResourceMatch</key><string>IOKit</string>
+			<key>IOProviderClass</key><string>IOResources</string>
+		</dict>
+	</dict>
+	<key>OSBundleCompatibleVersion</key><string>1.0.0</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.kpi.bsd</key><string>12.0</string>
+		<key>com.apple.kpi.iokit</key><string>12.0</string>
+		<key>com.apple.kpi.libkern</key><string>12.0</string>
+		<key>com.apple.kpi.mach</key><string>12.0</string>
+		<key>com.apple.kpi.private</key><string>12.0</string>
+		<key>com.apple.kpi.unsupported</key><string>12.0</string>
+	</dict>
+	<key>OSBundleRequired</key><string>Root</string>
+</dict>
+</plist>
