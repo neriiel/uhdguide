@@ -89,3 +89,9 @@ clang -arch x86_64 -march=x86-64 -dynamiclib -O2 -Wall -Wextra \
   -o src/kbl-onequeue/kbl_onequeue.dylib src/kbl-onequeue/kbl_onequeue.m
 codesign -f -s - src/kbl-onequeue/kbl_onequeue.dylib
 ```
+
+## What doesn't work well
+
+- USB 3.0 can be broken out of the box on Sunrise Point-LP (fixable with an experimental kext, e.g. `SPTLPUSB3Fix.kext` included in `EFI/OC/Kexts`).
+- Overall performance is noticeably slower than macOS 26 (especially window dragging and `arm64e` apps running through `a2xhost-mac`).
+- Right-clicking icons on the Dock can freeze the Dock.
