@@ -2,21 +2,19 @@
 
 This is the EFI and set of scripts I used to get Intel UHD 620 Metal acceleration working without the black-box glitches on macOS 27.2 (`26B123`) using NullMoth Liberator. Tested on a Dell Inspiron 7570 (i7-8550U, 8 GB RAM), and it should work on other Kaby Lake UHD 620 or UHD 630 setups too if you adjust your framebuffer properties.
 
-Before booting, make sure you generate your own `Mac17,3` SMBIOS values (`SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`) with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) and put them into `EFI/OC/config.plist`. Everything personal in the included config has been blanked out.
-
 ## What's in here
 
-- `EFI/` - Working OpenCore EFI (with scrubbed SMBIOS placeholders)
+- `EFI/` - Working OpenCore EFI
 - `scripts/` - Scripts to patch the KBL drivers, install the one-queue fix, and patch the Finder crash
 - `src/kbl-onequeue/` - Prebuilt `kbl_onequeue.dylib`, its Objective-C source, and a quick Metal test
 
 ## Steps
 
-Run these offline from macOS 26 (Tahoe) with your macOS 27 volumes mounted. They work on both internal and external SSDs. If your volume isn't named `/Volumes/macOS 27`, pass `--sys "/Volumes/YourName"` (and `--data` if needed).
+Run these offline from macOS 26 (Tahoe) with your macOS 27 volumes mounted. If your volume isn't named `/Volumes/macOS 27`, pass `--sys "/Volumes/YourName"` (and `--data` if needed).
 
 1. **EFI**
 
-   Copy `EFI/` to your macOS 27 EFI partition and fill in your SMBIOS inside `EFI/OC/config.plist`. `SPTLPUSB3Fix.kext` (spoofs `5917` to `5916` plus the USB 3.0 fix) and `igfxframe=0x59160000` are already configured for UHD 620. If you're on UHD 630, change `AAPL,ig-platform-id` and `device-id` to match your GPU.
+   Copy `EFI/` to your macOS 27 EFI partition. `SPTLPUSB3Fix.kext` (spoofs `5917` to `5916` plus the USB 3.0 fix) and `igfxframe=0x59160000` are already configured for UHD 620. If you're on UHD 630, change `AAPL,ig-platform-id` and `device-id` to match your GPU.
 
 2. **Patch the KBL drivers (`x86_64h` to `x86_64`)**
 
@@ -53,12 +51,6 @@ sudo launchctl bootout system /System/Library/LaunchDaemons/com.apple.metadata.m
 ```
 
 Use GPU RenderBox instead of CPU by deleting `/Library/NullMoth/LaunchDaemons/com.nullmoth.rbcpu.daemon.plist` and `/Library/NullMoth/LaunchAgents/com.nullmoth.rbcpu.agent.plist`.
-
-Fix the "Unknown" CPU name in About This Mac:
-
-```bash
-printf 'Mac17,3|Intel Core i7-8550U|0x8086\n' | sudo tee /Library/NullMoth/a2x/identity
-```
 
 ## Reverting
 
