@@ -8,21 +8,41 @@ This is the EFI and set of scripts I used to get Intel UHD 620 Metal acceleratio
 - `scripts/` - Scripts to patch the KBL drivers, install the one-queue fix, and patch the Finder crash
 - `src/kbl-onequeue/` - Prebuilt `kbl_onequeue.dylib`, its Objective-C source, and a quick Metal test
 
+## Do all this with an agent
+
+If you'd rather have a coding agent (Antigravity, Claude Code, Codex, etc.) handle the patching for you from macOS 15/26, paste this prompt:
+
+```text
+Clone https://github.com/neriiel/uhdguide.git and read its README.md. I'm currently booted into macOS 15/26 and want you to patch my mounted macOS 27 (Golden Gate) installation for Intel UHD 620 Metal acceleration without black-box glitches.
+
+1. Find the mounted macOS 27 System and Data volumes and NullMoth Liberator's `ggmacho` binary. Confirm those paths with me before modifying anything, and never touch the currently booted `/` volume.
+2. Run `bash scripts/01-patch-kbl-driver.sh --check` and then `sudo bash scripts/01-patch-kbl-driver.sh --apply` with the right `--sys` path.
+3. Run `bash scripts/02-install-onequeue.sh --check` and then `sudo bash scripts/02-install-onequeue.sh --apply` with the right `--sys`, `--data`, and `--ggmacho` flags.
+4. Ask me if I also want the optional tweaks from the README (patching the Finder crash in `a2xhost-mac`, disabling Spotlight `mds` on macOS 27, and removing the `rbcpu` plists to use GPU RenderBox).
+5. Verify everything succeeded and let me know when it's safe to reboot into macOS 27.
+```
+
 ## Steps
 
 This guide assumes you already have macOS 15/26 running.
 
 Run these offline from macOS 26 (Tahoe) with your macOS 27 volumes mounted. If your volume isn't named `/Volumes/macOS 27`, pass `--sys "/Volumes/YourName"` (and `--data` if needed).
 
+1. **Clone this repo**
 
-1. **Patch the KBL drivers (`x86_64h` to `x86_64`)**
+   ```bash
+   git clone https://github.com/neriiel/uhdguide.git
+   cd uhdguide
+   ```
+
+2. **Patch the KBL drivers (`x86_64h` to `x86_64`)**
 
    ```bash
    bash scripts/01-patch-kbl-driver.sh --check
    sudo bash scripts/01-patch-kbl-driver.sh --apply
    ```
 
-2. **Fix the black box glitches (`kbl_onequeue` + `CA_DISABLE_DIRTY_REGIONS=1`)**
+3. **Fix the black box glitches (`kbl_onequeue` + `CA_DISABLE_DIRTY_REGIONS=1`)**
 
    ```bash
    bash scripts/02-install-onequeue.sh --check
