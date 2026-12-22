@@ -10,20 +10,19 @@ This is the EFI and set of scripts I used to get Intel UHD 620 Metal acceleratio
 
 ## Steps
 
+This guide assumes you already have macOS 15/26 running.
+
 Run these offline from macOS 26 (Tahoe) with your macOS 27 volumes mounted. If your volume isn't named `/Volumes/macOS 27`, pass `--sys "/Volumes/YourName"` (and `--data` if needed).
 
-1. **EFI**
 
-   Copy `EFI/` to your macOS 27 EFI partition. `SPTLPUSB3Fix.kext` (spoofs `5917` to `5916` plus the USB 3.0 fix) and `igfxframe=0x59160000` are already configured for UHD 620. If you're on UHD 630, change `AAPL,ig-platform-id` and `device-id` to match your GPU.
-
-2. **Patch the KBL drivers (`x86_64h` to `x86_64`)**
+1. **Patch the KBL drivers (`x86_64h` to `x86_64`)**
 
    ```bash
    bash scripts/01-patch-kbl-driver.sh --check
    sudo bash scripts/01-patch-kbl-driver.sh --apply
    ```
 
-3. **Fix the black box glitches (`kbl_onequeue` + `CA_DISABLE_DIRTY_REGIONS=1`)**
+2. **Fix the black box glitches (`kbl_onequeue` + `CA_DISABLE_DIRTY_REGIONS=1`)**
 
    ```bash
    bash scripts/02-install-onequeue.sh --check
@@ -34,7 +33,7 @@ Run these offline from macOS 26 (Tahoe) with your macOS 27 volumes mounted. If y
 
 ## Extra stuff (optional)
 
-Patch the Finder `.dmg` copy crash in `a2xhost-mac`:
+Patch the Finder crash in `a2xhost-mac`:
 
 ```bash
 python3 scripts/03-patch-a2xhost-finder.py /path/to/a2xhost-mac.unsigned a2xhost-mac.patched.unsigned
